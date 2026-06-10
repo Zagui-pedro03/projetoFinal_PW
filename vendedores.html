@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Vendedores</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+     <link rel="icon" href="img/database-storage (1).png" type="image/png">
+</head>
+
+<body>
+    <style>
+        #selecionado{
+            color: white;
+            font-size: 21px;
+            text-decoration: underline rgb(255, 167, 3) 1.5px ;
+             text-underline-offset: 8px;
+        }
+        #menu{
+            font-size: 19px;
+        }
+        .menu-custom{
+            background-color: rgb(14, 7, 7)!important;
+        }
+        .input{
+            border: 1px solid rgb(148, 147, 147);
+        }
+        .input:focus{
+            border: 2px solid rgb(24, 24, 24);
+            box-shadow: 2px 2px  rgb(136, 136, 136);
+        }
+        .button{
+            background-color: rgb(28, 30, 44);
+            border: none;
+        }
+        .button:hover{
+            background-color: rgb(11, 9, 34);
+        }
+        .button2{
+            background-color: rgb(54, 0, 0);
+            border: none;
+        }
+        .button2:hover{
+            background-color: rgb(87, 13, 13);
+            border: none;
+        }
+        .button3{
+            background-color: rgb(0, 39, 10);
+            border: none;
+        }
+        .button3:hover{
+            background-color: rgb(6, 58, 6);
+        }
+        .excluir{
+            color: red;
+            background-color:transparent;
+        }
+        .editar{
+            color: rgb(172, 126, 2);
+            background-color: transparent;
+        }
+        .editar:hover{
+            color: white;
+            background-color: rgb(219, 161, 0);
+        }
+        .linha{
+            border: rgb(0, 0, 0) 2px solid;
+        }
+        #logo{
+            margin-left: 25px;
+        }
+    </style>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark menu-custom">
+        <div class="container-fluid">
+            <!-- Logo-->
+            <img src="img/database-storage (1).png" id="logo" height="95" alt="Logo de banco de dados">
+            <!-- Botão hambúrguer (mobile) -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <!-- Menu -->
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                     <li class="nav-item">
+                        <a class="nav-link" href="clientes.html">Clientes</a>
+                    </li>                 
+                    <li class="nav-item">
+                        <a class="nav-link" id="selecionado" href="vendedores.html">Vendedores</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h3>Vendedores</h3>
+        <input type="text" id="nome" class="form-control mb-2 input" placeholder="Nome">
+        <input type="number" id="salario" class="form-control mb-2 input" placeholder="Salário">
+        <input
+            type="text"
+            id="cargo"
+            class="form-control mb-2 input"
+            list="listaCargos"
+            placeholder="Selecione um cargo"
+            autocomplete="off">
+            
+
+        <datalist id="listaCargos">
+            <option value="Executivo de Vendas">
+            <option value="Vendedor Consultor">
+            <option value="Vendedor Externo">
+        </datalist>
+        
+        <br><br>
+        <button id="salvar" class="btn btn-primary button">Salvar</button>
+        <button id="cancelar" class="btn btn-secondary button2" onclick="cancelar()">Cancelar</button><br>
+        <small id="status" class="text-muted">Atualizando dados...</small>
+        <table class="table mt-3 table-bordered table-striped table-hover table-sm">
+            <tbody id="lista"></tbody>
+        </table>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <script src="js/firebase.js"></script>
+    <script src="js/vendedores.js"></script>
+</body>
+
+</html>
